@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="~{fragments/layout.html :: head}"></head>
+<body>
+    <header th:replace="~{fragments/layout.html :: header}"></header>
+
+    <article>
+        <header>
+            <h1>Skills</h1>
+        </header>
+
+        <div id="centered">
+            <section>
+                <table id="skills">
+                    <tr class="centered">
+                        <td>
+                            <img th:src="@{/images/html.png}" alt="HTML"/>
+                        </td>
+                        <td>
+                            <img th:src="@{/images/js.png}" alt="JavaScript"/>
+                        </td>
+                        <td>
+                            <img th:src="@{/images/java.png}" alt="Java"/>
+                        </td>
+                        <td>
+                            <img th:src="@{/images/spring-ico.png}" alt="Spring"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h2>HTML</h2>
+                            <p>Dokážem vytvárať štrukturované webstránky efektívne a podľa dobrých programátorských praktík tak, aby bol kód sémantický,ľahko čitateľný a dobudúcna ľahko rozširovateľný</p>
+                        </td>
+                        <td>
+                            <h2>JavaScript</h2>
+                            <p>Aj keď sa viac špecializujem na Javu, vďaka JavaScriptu viem vytvárať dynamický a interaktívny frontend.</p>
+                        </td>
+                        <td>
+                            <h2>Java</h2>
+                            <p>Absolvoval som Java rekvalifikáciu od ITnetwork, kde som získal dostatočný základ a zručnosti pre vytváranie plnohotnotných fullstack aplikácií.</p>
+                        </td>
+                        <td>
+                            <h2>Spring Boot</h2>
+                            <p>Naučil som sa Spring Boot framework, vdaka ktorému dokážem vytvárať REST API a vytvárať aplikácie používajúce napr databázy</p>
+                        </td>
+                    </tr>
+                </table>
+            </section>
+        </div>
+    </article>
+
+    <footer th:replace="~{fragments/layout.html :: footer}"></footer>
+</body>
+</html>

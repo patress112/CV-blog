@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <!-- Part copied from SaBi's website -->
+    <meta charset="utf-8"/>
+    <meta name="description" content="Personal portfolio of programmer SaBi."/>
+    <meta name="keywords" content="portfolio, programmer, SaBi"/>
+    <meta name="author" content="SaBi"/>
+    <title>Môj CV blog</title>
+
+    <!-- Cesty k štýlom a skriptom -->ä
+    <!-- Odkazy v Thymeleafe vkladáme cez th:href="@{adresa odkazu alebo cesta k súboru}"-->
+    <link rel="stylesheet" th:href="@{/styles/lightbox.min.css}" type="text/css"/>
+    <link rel="stylesheet" th:href="@{/styles/bootstrap.min.css}" type="text/css"/>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}" type="text/css"/>
+    <link rel="shortcut icon" th:href="@{/images/icon.ico}"/>
+
+    <script th:src="@{/scripts/lightbox-plus-jquery.min.js}"></script>
+    <!-- Pre pridanie editora na vytváranie článkov doplníme tento kód -->
+    <!-- Prvý script tag odkazuje na jeho online uložisko, druhý obsahuje kód na inicializáciu tohto editora. Editor sa vloží do textarea elementu s ID content -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.0.3/tinymce.min.js"></script>
+    <script>
+        tinymce.init({
+            selector: "textarea[id*=content]",
+            entities: "160,nbsp",
+            entity_encoding: "named",
+            entity_encoding: "raw"
+        });
+    </script>
+</head>
+<body>
+
+    <header th:fragment="header">
+        <div id="logo">
+            <h1>Patrik <span>Vychlopen</span></h1>
+            <small>Java a web developer</small>
+        </div>
+        <nav>
+            <ul>
+                <!-- Upravíme odkazy v navigácií pomocou th:href tak, aby smerovali na jednotlivé podstránky nášho blogu -->
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/articles}">Články</a></li>
+                <li><a th:href="@{/skills}">Zručnosti</a></li>
+                <li><a th:href="@{/references}">Referencie</a></li>
+                <li><a class="contact-button" href="#">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- Atribútom th:fragment nazývame tú časť HTML kódu, ktorú budeme chcieť opakovane používať a na ktorú budeme chcieť odkazovať z ostatných podstránok nášho blogu / eshopu atď. Náš fragment sa bude nazývať footer a odkazuje na pätičku stránky -->
+    <footer th:fragment="footer">
+        Created by &copy;Patress 2021 for <a href="https://ictdemy.com">ictdemy.com</a>
+    </footer>
+
+</body>
+</html>

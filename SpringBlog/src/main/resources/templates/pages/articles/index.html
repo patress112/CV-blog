@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="~{fragments/layout.html :: head}"></head>
+
+<body>
+    <header th:replace="~{fragments/layout.html :: header}"></header>
+
+    <!-- th:if="${success}" - Ak existuje premenná success, vykreslí sa tento div element. Ak nie, tak sa vôbec nevygeneruje. A ak existuje, th:text sem vloží hodnotu premennej success-->
+    <div class="py-2 flash-message message-success"
+         th:text="${success}"
+         th:if="${success}">
+    </div>
+    <!-- To isté, čo s premennou success, len tento div sa vykreslí, ak existuje premenná error a vypíše jej obsah. Kľudne by sme mohli inak aj napísať prvý th:if atribút a po ňom th:text. HTML atribúty totiž nemajú vykonávacie poradie ako Java kód a nemusia ísť po sebe v logickej postupnosti -->
+    <div class="py-2 flash-message message-error"
+         th:text="${error}"
+         th:if="${error}">
+    </div>
+
+    <article>
+        <div id="centered">
+            <header>
+                <h1>Zoznam článkov</h1>
+            </header>
+
+            <section>
+                <p>
+                    <a class="articles-button" th:href="@{/articles/create}">Vytvor nový článok</a>
+                </p>
+
+                <ul class="list-group" id="articles">
+                    <!-- Tu vypíšeme všetky články z databázy -->
+                    <li th:each="article: ${articles}" class="list-group-item">
+                        <h2><a th:href="@{'/articles/' + ${article.articleId}}" th:text="${article.title}"></a></h2>
+                        <p th:text="${article.description}"></p>
+                        <p>
+                            <!-- Pridáme si pomocou th:href="@{URL} + ${article.articleId}}" atribútu akciu v kontroleri, na ktorú bude odkaz Edit odkazovať
+                             Premennú vždy do URL pridávame pomocou + a ${hodnotaPremennej}
+                             -->
+                            <a th:href="@{'/articles/edit/' + ${article.articleId}}">Upraviť článok</a> |
+                            <a th:href="@{'/articles/delete/' + ${article.articleId}}">Vymazať článok</a> |
+                        </p>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </article>
+
+    <footer th:replace="~{fragments/layout.html :: footer}"></footer>
+</body>
+
+</html>

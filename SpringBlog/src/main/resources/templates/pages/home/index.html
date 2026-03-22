@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Fragmenty vkladáme cez TH atribút th:replace=~{cesta k súboru.html :: názovFragmentu}"-->
+<head th:replace="~{fragments/layout.html :: head}"></head>
+<body>
+<!-- Okrem th:replace, ktorý nahradí kompletne daný element fragmentom, existuje ešte aj th:insert, ktorý fragment vloží do elementu, kde sa tento atribút nachádza -->
+<header th:replace="~{fragments/layout.html :: header}"></header>
+
+<article>
+        <header>
+            <h1>O mne</h1>
+        </header>
+
+        <p>
+            <!-- Na obrázky odkazujeme pomocou atribútu th:src="@{cestaKObrazku}" -->
+            <img th:src="@{/images/avatar.jpg}" class="avatar" alt="Programmer SaBi" />
+
+            <p>Vítam Vás na mojom  <strong>Spring Boot blogu</strong>.</p>
+
+            <p>
+                Som Patrik Vychlopen, zapálený Junior Java programátor, ktorý okrem Javy ovláda aj JavaScript, React, MySQL a učím sa aktuálne <strong>PHP a Laravel, </strong>no nemám sa problém naučiť čokoľvek - aj vďaka lifetime členstvu na skillmea.sk 😊
+            </p> 
+            
+            <p>Milujem sebarozvoj a učenie sa nových vecí, nielen v IT, aktuálne ma najviac fascinuje AI a jej využívanie pri programovaní</p>
+
+            <p>Keď neprogramujem, rád čítam knihy, cvičím, turistikujem a venujem sa môjmu eshopu a sociálnym sieťam 💪</p>
+
+            <p>Môžete ma kontaktovať na mojej <a href="contact.html">contact page.</a></p>
+
+            <p class="paragraph-button">
+                <!-- Odkaz upravíme tak, aby odkazoval na zatiaľ neexistujúcu akciu (metódu v controlleri), ktorú si za chvíľu vytvoríme -->
+                <a th:href="@{/references}" class="references-button">Moje referencie</a>
+            </p>
+        
+            <div class="cleaner"></div>
+      
+        </section>
+    </article>
+
+    <footer th:replace="~{fragments/layout.html :: footer}"></footer>
+</body>
+
+</html>

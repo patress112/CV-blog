@@ -1,0 +1,319 @@
+@font-face {
+    font-family: Poppins;
+    src: url(../fonts/Poppins-Regular.ttf);
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: Poppins;
+    src: url(../fonts/Poppins-ExtraBold.ttf);
+    font-weight: bold;
+}
+
+html {
+    background: #414042;
+}
+
+body {
+	font: 14px "Poppins";
+    background: #F9F9F9;
+	color: #414042;
+	display: flex;
+	flex-direction: column;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 100px 0px 0px 0px;
+    min-width: 960px;
+    min-height: 100vh;
+}
+
+body > header {
+    height: 100px;
+    width: 100%;
+    background: #00386B;
+    color: white;
+    display: flex;
+    justify-content: space-evenly;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+}
+
+#logo {
+    height: 40px;
+    margin: auto 0 auto 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: url('../images/logo.png') no-repeat;
+    background-size: 40px 40px;
+}
+
+#logo > * {
+	margin: 0 0 0 50px;
+}
+
+#logo h1 {
+    font-weight: normal;
+    font-size: 1.5em;
+    line-height: 1.2em;
+    color: white;
+}
+
+#logo h1 span {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#logo small {
+	text-transform: uppercase;
+	font-size: 0.85em;
+}
+
+nav ul {
+    margin: 0;
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+nav ul li {
+    padding: 0 25px;
+    margin: 0 5px;
+    font-size: 1em;
+    line-height: 4.3em;
+}
+
+nav ul a {
+    color: white;
+    padding: 8px 0;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+nav ul a:hover,
+.active a {
+    border-bottom: 2px solid #EF6534;
+}
+
+article {
+    width: 80%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 50px 50px 10px 50px;
+    flex-grow: 1;
+}
+
+article h1,
+article h2,
+article h3,
+article h4,
+article h5,
+article h6 {
+    padding: 10px 0;
+    color: #00386B;
+    width: max-content;
+}
+
+article h1 {
+    margin: 0;
+    font-size: 2.3em;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 4px solid #EF6534;
+}
+
+article h2 {
+    font-size: 2em;
+}
+
+article header {
+    height: 100px;
+}
+
+article section p {
+    margin-bottom: 1.5em;
+    line-height: 1.8em;
+}
+
+article section a {
+    color: #EF6534;
+}
+
+.centering {
+    text-align: center;
+}
+
+#centered {
+    margin: 0 auto;
+    max-width: 1920px;
+}
+
+.avatar {
+	float: right;
+	padding-left: 10px;
+    width: 300px;
+    filter: grayscale(1);
+}
+
+.cleaner {
+	clear: both;
+}
+
+.references-button {
+    background: #70B73A;
+    color: white;
+    font-size: 0.9em;
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 12px 25px;
+    border-radius: 25px;
+    /*margin-top: 50px;*/
+
+}
+
+.contact-button {
+	background: #EF6534;
+	padding: 10px 20px;
+	border-radius: 20px;
+}
+
+.contact-button:hover,
+.references-button:hover,
+.articles-button:hover {
+    color: white;
+    filter: brightness(115%) contrast(85%);
+    border: 0;
+}
+
+footer {
+	box-sizing: border-box;
+	text-align: center;
+	height: 100px;
+	color: white;
+	background: #414042;
+	padding: 50px 0 0 0;
+	clip-path: polygon(0 30px, 100% 0, 100% 105%, 0 105%);
+}
+
+footer a {
+	color: white;
+	text-decoration: none;
+}
+
+.left {
+    float: left;
+}
+
+#skills td {
+    width: 33%;
+    padding: 10px;
+    vertical-align: top;
+    border: 1px solid gray;
+}
+
+#skills {
+    border-collapse: collapse;
+}
+
+#references img {
+    border: 1px solid gray;
+    padding: 6px;
+    box-shadow: 3px 3px 6px #999999;
+    margin-right: 6px;
+}
+
+#references a {
+    text-decoration: none;
+}
+
+#references a:hover {
+    text-decoration: none;
+}
+
+/*
+Bootstrap sets the color of the link on hover to blue.
+With this rule, we override this behavior to always set the current color on hover
+*/
+a:hover {
+    color: currentColor;
+}
+
+.articles-button {
+    background: #00386B;
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    margin: 15px 0;
+    border-radius: 20px;
+    border: 0;
+}
+
+#articles li h2 a {
+    text-decoration: none;
+    color: #00386B;
+}
+
+/*
+Flash messages
+*/
+.flash-message {
+    text-align: center;
+    color: white;
+    width: 960px;
+    margin: 0 auto;
+    margin-top: 14px;
+}
+
+.message-success {
+    background: #70b73a;
+}
+
+.message-error {
+    background: #d41400;
+}
+
+/*
+Bootstrap sets the color of the link on hover to blue.
+With this rule, we override this behavior to always set the current color on hover
+*/
+a:hover {
+    color: currentColor;
+}
+
+.articles-button {
+    background: #00386B;
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    margin: 15px 0;
+    border-radius: 20px;
+    border: 0;
+}
+
+#articles li h2 a {
+    text-decoration: none;
+    color: #00386B;
+}
+
+/*
+Flash messages
+*/
+.flash-message {
+    text-align: center;
+    color: white;
+    width: 960px;
+    margin: 0 auto;
+    margin-top: 14px;
+}
+
+.message-success {
+    background: #70b73a;
+}
+
+.message-error {
+    background: #d41400;
+}
